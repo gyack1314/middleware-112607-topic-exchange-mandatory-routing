@@ -1,0 +1,15 @@
+{"at":0,"kind":"queue","record":{"name":"main","uid":"m1","category":"main"}}
+{"at":0,"kind":"queue","record":{"name":"audit","uid":"a1","category":"audit"}}
+{"at":0,"kind":"queue","record":{"name":"fallback","uid":"f1","category":"other"}}
+{"at":1,"kind":"rule","record":{"rev":1,"exchanges":["root","left","right","spare"],"bindings":[{"from":"root","to":"left","pattern":"lab.#"},{"from":"root","to":"right","pattern":"lab.*"},{"from":"right","to":"root","pattern":"#"},{"from":"left","to":"m1","pattern":"#"},{"from":"right","to":"m1","pattern":"#"},{"from":"right","to":"a1","pattern":"#"},{"from":"spare","to":"f1","pattern":"#"}],"alternate":{"root":"spare"}}}
+{"at":2,"kind":"publish","record":{"id":"p","exchange":"root","topic":"lab.data","body":"x","mandatory":true,"required":["audit"]}}
+{"at":3,"kind":"store","record":{"id":"p","uid":"m1","outcome":"stored"}}
+{"at":4,"kind":"store","record":{"id":"p","uid":"a1","outcome":"unknown"}}
+{"at":5,"kind":"poll","record":{"uid":"m1"}}
+{"at":6,"kind":"inspect","record":{"id":"p"}}
+{"at":7,"kind":"drop","record":{"uid":"a1"}}
+{"at":8,"kind":"queue","record":{"name":"audit","uid":"a2","category":"audit"}}
+{"at":9,"kind":"restart","record":{}}
+{"at":10,"kind":"store","record":{"id":"p","uid":"a2","outcome":"stored"}}
+{"at":11,"kind":"store","record":{"id":"p","uid":"a1","outcome":"denied"}}
+{"at":12,"kind":"inspect","record":{"id":"p"}}

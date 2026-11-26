@@ -1,0 +1,10 @@
+[
+  "drop",
+  "inspect",
+  "poll",
+  "publish",
+  "queue",
+  "restart",
+  "rule",
+  "store"
+]

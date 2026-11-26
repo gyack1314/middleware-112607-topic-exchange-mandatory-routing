@@ -1,0 +1,7 @@
+{"at":0,"kind":"queue","record":{"name":"fallback","uid":"f1","category":"other"}}
+{"at":1,"kind":"rule","record":{"rev":1,"exchanges":["root","spare"],"bindings":[{"from":"spare","to":"f1","pattern":"safe.#"}],"alternate":{"root":"spare"}}}
+{"at":2,"kind":"publish","record":{"id":"ok","exchange":"root","topic":"safe.data","body":"x","mandatory":true,"required":[]}}
+{"at":3,"kind":"store","record":{"id":"ok","uid":"f1","outcome":"stored"}}
+{"at":4,"kind":"publish","record":{"id":"none","exchange":"root","topic":"data","body":"y","mandatory":true,"required":[]}}
+{"at":5,"kind":"inspect","record":{"id":"none"}}
+{"at":6,"kind":"inspect","record":{"id":"ok"}}
