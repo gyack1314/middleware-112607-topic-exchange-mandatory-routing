@@ -1,0 +1,14 @@
+{"at":0,"kind":"queue","record":{"name":"orders","uid":"o1","category":"main"}}
+{"at":0,"kind":"queue","record":{"name":"audit","uid":"a1","category":"audit"}}
+{"at":0,"kind":"queue","record":{"name":"fallback","uid":"f1","category":"other"}}
+{"at":1,"kind":"rule","record":{"rev":1,"exchanges":["root","spare"],"bindings":[{"from":"root","to":"o1","pattern":"orders.#"},{"from":"root","to":"a1","pattern":"orders.*"},{"from":"spare","to":"f1","pattern":"#"}],"alternate":{"root":"spare"}}}
+{"at":2,"kind":"publish","record":{"id":"order","exchange":"root","topic":"orders.created","body":"o","mandatory":true,"required":[]}}
+{"at":3,"kind":"store","record":{"id":"order","uid":"o1","outcome":"unknown"}}
+{"at":4,"kind":"inspect","record":{"id":"order"}}
+{"at":5,"kind":"store","record":{"id":"order","uid":"a1","outcome":"stored"}}
+{"at":6,"kind":"store","record":{"id":"order","uid":"o1","outcome":"denied"}}
+{"at":7,"kind":"inspect","record":{"id":"order"}}
+{"at":8,"kind":"poll","record":{"uid":"a1"}}
+{"at":9,"kind":"publish","record":{"id":"other","exchange":"root","topic":"ops.ping","body":"z","mandatory":true,"required":[]}}
+{"at":10,"kind":"store","record":{"id":"other","uid":"f1","outcome":"stored"}}
+{"at":11,"kind":"inspect","record":{"id":"other"}}
